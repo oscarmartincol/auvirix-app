@@ -26,4 +26,11 @@ public class Account {
 
     private BigDecimal balance;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @OneToOne(mappedBy = "account", cascade = CascadeType.ALL)
+    private InterestConfig interestConfig;
+
 }
